@@ -1,0 +1,53 @@
+<form [formGroup]="loginForm" (ngSubmit)="login()">
+  <div class="container vh-100 d-flex justify-content-center align-items-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title text-center mb-4">Iniciar Sesión</h3>
+
+          <!-- Campo de Email -->
+          <div class="mb-3">
+            <label for="nameUser" class="form-label">Correo Electrónico</label>
+            <input type="email" class="form-control" id="nameUser" placeholder="tu@email.com"
+                   formControlName="nameUser" required>
+            <div *ngIf="loginForm.get('nameUser')?.invalid && loginForm.get('nameUser')?.touched"
+                 class="error-message">
+              <small>El correo es obligatorio</small>
+            </div>
+          </div>
+
+          <!-- Campo de Contraseña -->
+          <div class="form-group">
+            <label for="passwordUser">Contraseña</label>
+            <input id="passwordUser" type="password" formControlName="passwordUser" class="form-control"
+                   placeholder="Tu contraseña" />
+            <div *ngIf="loginForm.get('passwordUser')?.invalid && loginForm.get('passwordUser')?.touched"
+                 class="error-message">
+              <small>La contraseña es obligatoria</small>
+            </div>
+          </div>
+
+          <!-- Botón de Envío -->
+          <div class="d-grid mb-2">
+            <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary">Ingresar</button>
+          </div>
+
+          <!-- Botón para abrir modal de crear usuario -->
+          <div class="d-grid">
+            <button type="button" class="btn btn-success" (click)="openCrearUsuarioModal()">
+              Crear Cuenta
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<!-- Componente modal para crear usuario -->
+<app-crear-usuario 
+  [isOpen]="crearUsuarioModal" 
+  (close)="closeCrearUsuarioModal()"
+  (save)="guardarUsuario($event)">
+</app-crear-usuario>

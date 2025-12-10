@@ -1,0 +1,46 @@
+<div class="modal fade show d-block" tabindex="-1" *ngIf="isOpen" style="background: rgba(0,0,0,0.5);">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Encabezado -->
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ task?.id ? 'Editar Tarea' : 'Nueva Tarea' }}
+                </h5>
+            </div>
+
+            <!-- Cuerpo -->
+            <div class="modal-body">
+                <form [formGroup]="taskForm" (ngSubmit)="saveTask()">
+
+                    <div class="form-group mb-2">
+                        <label for="nameTask">Nombre tarea</label>
+                        <input id="nameTask" type="text" formControlName="nameTask" class="form-control"
+                            placeholder="Ingrese su nombre" />
+                        <div *ngIf="taskForm.get('nameTask')?.invalid && taskForm.get('nameTask')?.touched"
+                            class="error-message">
+                            <small>Agregue un nombre</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label for="dateTask">Fecha</label>
+                        <input id="dateTask" type="date" formControlName="dateTask" class="form-control"
+                            placeholder="Ingrese su nombre" />
+                        <div *ngIf="taskForm.get('dateTask')?.invalid && taskForm.get('dateTask')?.touched"
+                            class="error-message">
+                            <small>Agregue fecha</small>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit" [disabled]="taskForm.invalid" class="btn btn-primary">
+                            {{ task?.id ? 'Actualizar' : 'Crear' }}
+                        </button>
+                        <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

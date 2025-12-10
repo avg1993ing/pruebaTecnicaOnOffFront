@@ -1,0 +1,27 @@
+import { ApplicationConfig, isDevMode } from '@angular/core';
+import { provideRouter } from '@angular/router';
+
+import { routes } from './app.routes';
+import { provideEffects } from '@ngrx/effects';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { provideStore } from '@ngrx/store';
+import { authReducer } from './state/auth/auth.reducer';
+import { provideHttpClient } from '@angular/common/http';
+
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+
+    // NgRx Store con reducer de auth
+    provideStore({
+      auth: authReducer
+    }),
+
+    provideEffects(), 
+
+    // DevTools
+    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
+    provideHttpClient()
+  ]
+};
